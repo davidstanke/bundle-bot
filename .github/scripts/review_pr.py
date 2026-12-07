@@ -19,6 +19,7 @@ from pydantic import BaseModel, Field
 BOT_REVIEW_MARKER = "<!-- agy-maintainability-review -->"
 BOT_FINDING_MARKER_PREFIX = "<!-- agy-finding:"
 RUBRIC_PATH = Path(".github/maintainability-rubric.md")
+DEFAULT_MODEL = "gemini-4-neon"
 MAX_DIFF_CHARS = 60_000
 
 EXCLUDED_PATHSPECS = [
@@ -169,7 +170,7 @@ async def run_maintainability_agent(
         vertex=True,
         project=os.environ["GOOGLE_CLOUD_PROJECT"],
         location=os.environ.get("GOOGLE_CLOUD_LOCATION", "global"),
-        model=os.environ.get("AGY_MODEL", "gemini-4-neon"),
+        model=os.environ.get("AGY_MODEL") or DEFAULT_MODEL,
         capabilities=CapabilitiesConfig(
             enabled_tools=BuiltinTools.read_only(),
             enable_subagents=False,
