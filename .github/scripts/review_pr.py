@@ -169,7 +169,7 @@ async def run_maintainability_agent(
         vertex=True,
         project=os.environ["GOOGLE_CLOUD_PROJECT"],
         location=os.environ.get("GOOGLE_CLOUD_LOCATION", "global"),
-        model=os.environ.get("AGY_MODEL", "gemini-3.5-flash"),
+        model=os.environ.get("AGY_MODEL", "gemini-4-neon"),
         capabilities=CapabilitiesConfig(
             enabled_tools=BuiltinTools.read_only(),
             enable_subagents=False,
