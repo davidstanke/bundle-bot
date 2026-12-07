@@ -42,7 +42,7 @@ jobs:
           AGY_ADC_AUTH: "true"
           GOOGLE_CLOUD_PROJECT: ${{ secrets.GCP_PROJECT_ID }}
           GOOGLE_CLOUD_LOCATION: "global"
-          AGY_MODEL: "gemini-3.5-flash"
+          AGY_MODEL: ${{ vars.AGY_MODEL }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}

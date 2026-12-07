@@ -20,7 +20,7 @@ gcloud auth application-default login
 export GOOGLE_GENAI_USE_VERTEXAI="true"
 export GOOGLE_CLOUD_PROJECT="$(gcloud config get-value project)"
 export GOOGLE_CLOUD_LOCATION="us-central1"
-export GEMINI_ENTERPRISE_APP_ID="$(agents-cli publish gemini --list 2>/dev/null | tail -n 1 | jq -r '.apps[0].name')"
+export GEMINI_APP_ID="$(agents-cli publish gemini --list 2>/dev/null | tail -n 1 | jq -r '.apps[0].name')"
 
 # 3. Start in the repository root on `main` (has data/catalog.json + minimal starter stub)
 git checkout main
@@ -34,12 +34,12 @@ Visit Gemini Enterprise App and navigate to BundleBot. Enter the following promp
 Build a remote-work hardware + software kit for 24 new hires under \$45k shipping to Austin.
 ```
 
-## Act I: Antigravity App ("2.0") — Plugins, `/grill-me`, and `/swarm`
+## Act I: Antigravity App — Plugins, `/grill-me`, and `/swarm`
 
 ### 0. Bootstrap an agent and run locally
 _in a temp dir, run:_
 ```
-agents-cli create -i
+agents-cli scaffold create -i
 ```
 ...and follow the prompts
 
@@ -52,7 +52,7 @@ Show the local running agent UI.
 
 ### 1. Showcase a "Build with Google" Plugin
 1. Open **`Customizations`**
-2. Point out **`Google Developer Knowledge`** (`google-developer-knowledge`) and **`Gemini API`** (`gemini-api`), plus the **`google-agents-cli-*`** skills installed by `agents-cli setup`.
+2. Point out **`Google Developer Knowledge`** (`google-developer-knowledge`) and **`Gemini API`** (`gemini-api`), plus the **`google-agents-cli-*`** skills installed by `agents-cli setup` *(note: non-plugin sections like skills start collapsed on the Installed tab—expand or search for them)*.
 3. Ensure **Google Developer Knowledge** is enabled so the agent can query live `adk.dev` and Google Cloud Agent Runtime documentation via MCP.
 
 ### 2. Spec Design
@@ -160,14 +160,14 @@ Query our deployed Agent Runtime instance using `agents-cli run --url` with `--m
 Register the deployed Agent Runtime engine directly into **Gemini Enterprise** using `deployment_metadata.json`:
 
 ```bash
-agents-cli publish gemini-enterprise \
-  --gemini-enterprise-app-id "${GEMINI_ENTERPRISE_APP_ID}" \
+agents-cli publish gemini \
+  --gemini-app-id "${GEMINI_APP_ID}" \
   --display-name "BundleBot — B2B Kit & Margin Advisor" \
   --description "Builds compatible B2B hardware/software kits, checks regional warehouse stock, and optimizes reseller volume tiers." \
   --tool-description "Use this agent to build IT hardware/software bundles, verify SKU compatibility, and calculate partner margins and volume discounts."
 ```
 
-*(Or run `agents-cli publish gemini-enterprise --interactive` to walk through the interactive selector live.)*
+*(Or run `agents-cli publish gemini --interactive` to walk through the interactive selector live.)*
 
 4. Open the **Gemini Enterprise Web App**, select **@BundleBot**, and ask:
    > *"Quote a 24-person remote-work kit shipping to Austin and tell me if bumping to 25 units saves money on the Gold tier."*
