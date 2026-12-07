@@ -39,7 +39,7 @@ def greet_partner() -> str:
 
 root_agent = Agent(
     name="bundle_bot",
-    model="gemini-2.5-flash",
+    model="gemini-4-hydrogen",
     description="Starter stub for BundleBot B2B IT Kit Builder.",
     instruction=(
         "You are BundleBot, a B2B IT kit advisor. Call `greet_partner` to "
