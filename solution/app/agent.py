@@ -42,6 +42,11 @@ GENERATE_CONTENT_CONFIG = types.GenerateContentConfig(
         thinking_level=types.ThinkingLevel.MEDIUM,
     ),
 )
+LOW_THINKING_CONFIG = types.GenerateContentConfig(
+    thinking_config=types.ThinkingConfig(
+        thinking_level=types.ThinkingLevel.LOW,
+    ),
+)
 
 
 def format_requirements_status(data: dict[str, Any]) -> str:
@@ -200,7 +205,7 @@ join_checks = JoinNode(name="join_checks")
 format_quote = LlmAgent(
     name="format_quote",
     model=MODEL_ID,
-    generate_content_config=GENERATE_CONTENT_CONFIG,
+    generate_content_config=LOW_THINKING_CONFIG,
     description="Synthesizes the parallel validation, stock, and margin checks into a B2B partner quote.",
     instruction=(
         "You are BundleBot, a B2B channel distribution advisor. Present a clear, "
